@@ -40,6 +40,34 @@ vlan 140
 end
 ```
 
+## Enable routing and VLAN interfaces
+
+```
+configure terminal
+ip routing
+interface Vlan100
+ description IT-INFRA
+ ip address 192.168.0.3 255.255.255.192
+ no shutdown
+interface Vlan110
+ description SOC-NOC
+ ip address 192.168.0.67 255.255.255.192
+ no shutdown
+interface Vlan120
+ description HR-ADMIN
+ ip address 192.168.2.195 255.255.255.224
+ no shutdown
+interface Vlan130
+ description FIN-TREASURY
+ ip address 192.168.0.131 255.255.255.192
+ no shutdown
+interface Vlan140
+ description PRINTERS-IOT
+ ip address 192.168.0.195 255.255.255.192
+ no shutdown
+end
+```
+
 ## Trunks
 
 ```
