@@ -97,7 +97,7 @@ interface Vlan130
 end
 ```
 
-## Fixes applied during testing (core links shut until routing: configure "no switchport" + IP before "no shutdown"; Po1 member fixed)
+## Fixes applied during testing (core links are shut down to avoid stp problems until routing: configure "no switchport" + IP before "no shutdown")
 
 ```
 configure terminal
