@@ -40,6 +40,34 @@ vlan 190
 end
 ```
 
+## Enable Inter-VLAN interfaces
+
+```
+configure terminal
+ip routing
+interface Vlan60
+ description ATM-ITM-PCI
+ ip address 192.168.4.99 255.255.255.240
+ no shutdown
+interface Vlan120
+ description BRANCH-HR
+ ip address 192.168.4.115 255.255.255.240
+ no shutdown
+interface Vlan130
+ description BACK-OFFICE
+ ip address 192.168.4.131 255.255.255.240
+ no shutdown
+interface Vlan150
+ description TELLERS
+ ip address 192.168.4.3 255.255.255.224
+ no shutdown
+interface Vlan190
+ description CUSTOMER-SERVICE
+ ip address 192.168.4.35 255.255.255.224
+ no shutdown
+end
+```
+
 ## Trunks
 
 ```
