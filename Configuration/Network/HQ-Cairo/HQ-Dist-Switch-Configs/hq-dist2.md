@@ -40,7 +40,7 @@ vlan 140
 end
 ```
 
-## Enable routing and VLAN interfaces
+## Enable Inter-VLAN interfaces
 
 ```
 configure terminal
