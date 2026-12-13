@@ -125,8 +125,7 @@ show spanning-tree root
 show cdp neighbors
 ```
 
-## Fixes applied during testing (core links shut, Po1 member fixed)
-
+## Fixes applied during testing (core links are shut down to avoid stp problems until routing: configure "no switchport" + IP before "no shutdown")
 ```
 configure terminal
 interface range Ethernet0/0 - 1
