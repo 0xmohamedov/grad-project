@@ -49,7 +49,6 @@ interface Ethernet0/1
  description Po1 member to br-dist1 e0/1
  switchport trunk encapsulation dot1q
  switchport mode trunk
- switchport nonegotiate
  duplex full
  channel-group 1 mode active
  no shutdown
@@ -62,14 +61,12 @@ interface Ethernet0/2
  description to br-acc1 e0/1
  switchport trunk encapsulation dot1q
  switchport mode trunk
- switchport nonegotiate
  switchport trunk allowed vlan 60,120,130
  no shutdown
 interface Ethernet0/3
  description to br-acc2 e0/1
  switchport trunk encapsulation dot1q
  switchport mode trunk
- switchport nonegotiate
  switchport trunk allowed vlan 140,180
  no shutdown
 end
