@@ -50,7 +50,6 @@ interface Ethernet0/2
  description Po1 member to hq-dist2 e0/2
  switchport trunk encapsulation dot1q
  switchport mode trunk
- switchport nonegotiate
  duplex full
  channel-group 1 mode active
  no shutdown
@@ -63,28 +62,24 @@ interface Ethernet0/3
  description to hq-acc1a e0/0
  switchport trunk encapsulation dot1q
  switchport mode trunk
- switchport nonegotiate
  switchport trunk allowed vlan 100,110
  no shutdown
 interface Ethernet1/0
  description to hq-acc1b e0/0
  switchport trunk encapsulation dot1q
  switchport mode trunk
- switchport nonegotiate
  switchport trunk allowed vlan 100,110
  no shutdown
 interface Ethernet1/1
  description to hq-acc2a e0/0
  switchport trunk encapsulation dot1q
  switchport mode trunk
- switchport nonegotiate
  switchport trunk allowed vlan 120,130
  no shutdown
 interface Ethernet1/2
  description to hq-acc2b e0/0
  switchport trunk encapsulation dot1q
  switchport mode trunk
- switchport nonegotiate
  switchport trunk allowed vlan 120,130
  no shutdown
 end
