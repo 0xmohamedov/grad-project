@@ -1,0 +1,100 @@
+# hq-acc3b
+
+## Device basics
+
+```
+enable
+configure terminal
+hostname hq-acc3b
+username admin privilege 15 secret 123
+enable secret 123
+ip domain name hisn.com
+crypto key generate rsa modulus 2048
+ip ssh version 2
+service timestamps log datetime msec localtime
+vlan 91
+ name NET-MGMT
+interface Vlan91
+ description IN-BAND-MGMT
+ ip address 192.168.2.165 255.255.255.240
+ no shutdown
+no ip routing
+ip default-gateway 192.168.2.161
+ntp server 192.168.2.130
+logging host 192.168.2.101
+line con 0
+ logging synchronous
+line vty 0 4
+ transport input ssh
+ login local
+service password-encryption
+ip ssh time-out 60
+ip ssh authentication-retries 3
+line con 0
+ exec-timeout 10 0
+line vty 0 4
+ exec-timeout 10 0
+end
+```
+
+## VLANs + access ports
+
+```
+configure terminal
+vtp mode transparent
+vlan 91
+ name NET-MGMT
+vlan 140
+ name RETAIL-OPS
+vlan 150
+ name LOANS-CREDIT
+vlan 160
+ name RISK-COMPLIANCE
+interface Ethernet0/2
+ description Retail-PC-3-192.168.1.6
+ switchport mode access
+ switchport nonegotiate
+ switchport access vlan 140
+ no shutdown
+interface Ethernet0/3
+ description Retail-PC-4-192.168.1.7
+ switchport mode access
+ switchport nonegotiate
+ switchport access vlan 140
+ no shutdown
+end
+```
+
+## Trunks
+
+```
+configure terminal
+interface Ethernet0/0
+ description to hq-dist3 e1/0
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk allowed vlan 91,140,150,160
+ no shutdown
+interface Ethernet0/1
+ description to hq-dist4 e1/0
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk allowed vlan 91,140,150,160
+ no shutdown
+end
+```
+
+## Spanning-tree
+
+```
+configure terminal
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+interface Ethernet0/2
+ spanning-tree portfast
+interface Ethernet0/3
+ spanning-tree portfast
+end
+```
