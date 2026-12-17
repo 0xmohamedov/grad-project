@@ -32,7 +32,5 @@ interface Ethernet0/2
  description to br-dist1 e0/0
 interface Ethernet0/3
  description to br-dist2 e0/0
-interface Ethernet2/0
- description OOB-MGMT to br-sw-oob
 end
 ```
