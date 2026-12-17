@@ -40,7 +40,5 @@ interface Ethernet1/1
  description to hq-dist4 e0/0
 interface Ethernet1/2
  description to hq-sw-fw e0/2
-interface Ethernet2/0
- description OOB-MGMT to sw-oob
 end
 ```
